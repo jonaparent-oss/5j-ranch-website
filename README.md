@@ -29,3 +29,14 @@ After you purchase the domain, configure the custom domain in GitHub Pages and a
 - The garden/project and family bulletin board sections are intentionally simple placeholders for future updates.
 - Guestbook, email subscriptions and video features are not active in this first version. They can be added later with appropriate storage, moderation and privacy controls.
 - The site uses Google Fonts when an internet connection is available and falls back to system fonts otherwise.
+
+
+## Around the Place journal
+
+The Around the Place section now links to four subject pages: The Gardens, Around the Property, From the Kitchen, and Current Project Build. Each page automatically shows the newest entry first and keeps earlier entries in a previous-updates list.
+
+### Adding a journal update
+
+Open `journal-posts.js` and add a new entry inside the `JOURNAL_POSTS` list. Copy the example format at the top of that file. Use one of these topic values: `gardens`, `property`, `kitchen`, or `project`. Dates should use `YYYY-MM-DD`. Put photos in the `assets` folder and use a path such as `assets/my-garden-photo.jpg`. Give every entry a unique `id`. The page sorts entries by date automatically.
+
+The `body` field supports simple HTML paragraphs, headings, and image tags. Only add content you want visitors to see publicly. Upload the changed `journal-posts.js` and any new photos to the matching locations in the GitHub repository, then commit the changes.
