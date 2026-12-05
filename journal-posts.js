@@ -1,5 +1,6 @@
+
 /* Add new journal entries to this list. Newest dated entries appear first. */
-const JOURNAL_POSTS = [
+window.JOURNAL_POSTS = [
   {
     id: "its-cookie-day",
     topic: "kitchen",
