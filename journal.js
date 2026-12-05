@@ -5,8 +5,8 @@
     kitchen: { title: "From the Kitchen", intro: "Cooking, preserving food, using the harvest, and family favorites." },
     project: { title: "Current Project Build", intro: "Follow a project from the first idea through the work-in-progress and finished result." }
   };
-  const posts = (window.JOURNAL_POSTS || []).slice().sort((a,b) => b.date.localeCompare(a.date));
-  const dateText = value => new Date(value + "T12:00:00").toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+  const posts = (window.JOURNAL_POSTS || []).slice().sort((a,b) => (b.date || "").localeCompare(a.date || ""));
+  const dateText = value => value ? new Date(value + "T12:00:00").toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}) : "A family day at 5J Ranch";
   const root = document.querySelector("[data-journal-topic]");
   if (root) {
     const key = root.dataset.journalTopic; const topic = topics[key];
