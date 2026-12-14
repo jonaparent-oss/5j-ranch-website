@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Private 5J Ranch guestbook review page.">
+  <title>Guestbook Review | 5J Ranch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="guestbook-admin-page">
+  <header class="site-header admin-site-header">
+    <a class="admin-home-link" href="index.html">← Back to 5J Ranch</a>
+    <span class="admin-header-title">Private Guestbook Review</span>
+  </header>
+
+  <main class="guestbook-admin-main">
+    <section class="guestbook-admin-intro">
+      <p class="eyebrow dark-eyebrow">PRIVATE 5J RANCH EDITOR</p>
+      <h1>Guestbook Messages</h1>
+      <p>Review each visitor note before it appears on the public website. Pending messages are private until you approve them.</p>
+    </section>
+
+    <section id="guestbook-admin-login" class="guestbook-admin-panel">
+      <h2>Sign in to review messages</h2>
+      <p>Use the email address and password for your 5J Ranch editor account.</p>
+      <form id="guestbook-admin-login-form">
+        <label>Email address
+          <input type="email" name="email" autocomplete="username" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button class="button button-dark" type="submit">Sign In</button>
+      </form>
+      <p id="guestbook-admin-login-status" class="guestbook-admin-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="guestbook-admin-dashboard" class="guestbook-admin-dashboard" hidden>
+      <div class="guestbook-admin-toolbar">
+        <div>
+          <h2>Review visitor notes</h2>
+          <p id="guestbook-admin-account" class="guestbook-admin-account"></p>
+        </div>
+        <div class="guestbook-admin-toolbar-actions">
+          <button id="guestbook-admin-refresh" class="admin-secondary-button" type="button">Refresh</button>
+          <button id="guestbook-admin-signout" class="admin-secondary-button" type="button">Sign Out</button>
+        </div>
+      </div>
+      <p id="guestbook-admin-status" class="guestbook-admin-status" role="status" aria-live="polite"></p>
+      <div id="guestbook-admin-list" class="guestbook-admin-list">
+        <p>Loading messages…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer admin-site-footer">
+    <img src="assets/5j-ranch-logo.webp" alt="" class="footer-logo">
+    <p>5J Ranch</p>
+    <span>Private guestbook review</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="guestbook-review.js"></script>
+</body>
+</html>
