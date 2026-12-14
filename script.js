@@ -36,9 +36,9 @@ if (typeof RECIPE_APP_URL !== "undefined" && RECIPE_APP_URL.trim()) {
   if (!form || !list || !formStatus) return;
 
   const apiBase = `${SUPABASE_URL}/rest/v1/guestbook_entries`;
+  // Publishable keys are sent in the apikey header only (they are not JWTs).
   const headers = {
-    apikey: SUPABASE_PUBLISHABLE_KEY,
-    Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+    apikey: SUPABASE_PUBLISHABLE_KEY
   };
   const formStartedAt = Date.now();
 
