@@ -24,7 +24,8 @@
 
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   let busy = false;
-  let passwordRecoveryMode = false;
+  // Supabase's browser implicit flow returns recovery links with type=recovery in the URL fragment.
+  let passwordRecoveryMode = new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery";
 
   function showPasswordRecovery() {
     passwordRecoveryMode = true;
@@ -35,6 +36,7 @@
     newPasswordForm.hidden = false;
     setStatus(loginStatus, "You're verified. Enter and confirm your new password.");
   }
+  if (passwordRecoveryMode) showPasswordRecovery();
 
   function setStatus(element, message, isError = false) {
     element.textContent = message;
@@ -293,6 +295,7 @@
       const { error } = await client.auth.updateUser({ password });
       if (error) throw error;
       passwordRecoveryMode = false;
+      window.history.replaceState({}, document.title, window.location.pathname);
       newPasswordForm.reset();
       loginForm.hidden = false;
       newPasswordForm.hidden = true;
@@ -352,6 +355,6 @@
       setStatus(loginStatus, "Could not check sign-in status. Refresh the page and try again.", true);
       return;
     }
-    showSignedIn(data.session);
+    if (!passwordRecoveryMode) showSignedIn(data.session);
   });
 })();
