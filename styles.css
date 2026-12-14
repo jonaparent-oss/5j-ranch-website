@@ -226,3 +226,8 @@ blockquote { border-left:3px solid var(--sage); margin:30px 0 0; padding:6px 0 6
   .guestbook-admin-field:last-child { grid-column:auto; }
   .guestbook-admin-panel, .guestbook-admin-card { padding:17px; }
 }
+
+
+/* Password recovery controls for private guestbook review */
+.admin-text-button { display:inline-block; border:0; background:transparent; color:#536b42; padding:10px 0; margin-left:12px; font:600 13px var(--sans); text-decoration:underline; cursor:pointer; }
+#guestbook-admin-reset-request-form[hidden], #guestbook-admin-new-password-form[hidden], #guestbook-admin-login-form[hidden] { display:none; }
