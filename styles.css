@@ -142,3 +142,37 @@ blockquote { border-left:3px solid var(--sage); margin:30px 0 0; padding:6px 0 6
 .journal-empty h2{font:700 24px var(--serif);margin:0 0 12px}
 .journal-empty p{color:#65665b;margin:0}
 @media(max-width:650px){.journal-photo-gallery{grid-template-columns:1fr}}
+
+
+/* Family Bulletin Board guestbook */
+.guestbook { max-width:1050px; margin:32px auto 0; border-top:1px solid #d9d5c8; padding-top:28px; }
+.guestbook-intro { max-width:720px; }
+.guestbook-intro h3, .guestbook-messages h3 { font:700 22px/1.3 var(--serif); margin:0 0 10px; color:var(--ink); }
+.guestbook-intro p { color:#5c5e53; margin:0 0 22px; }
+.guestbook-form { background:rgba(255,255,255,.55); border:1px solid #dedbcf; padding:22px; }
+.guestbook-form-row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.guestbook-form label { display:block; color:#414238; font-size:13px; font-weight:600; margin:0 0 16px; }
+.guestbook-form label > span { color:#7a826b; }
+.guestbook-form .optional-label { font-size:11px; font-weight:400; }
+.guestbook-form input, .guestbook-form textarea { display:block; width:100%; margin-top:7px; padding:11px 12px; border:1px solid #c9c7ba; border-radius:2px; background:#fff; color:var(--ink); font:14px var(--sans); }
+.guestbook-form textarea { resize:vertical; min-height:110px; }
+.guestbook-form input:focus, .guestbook-form textarea:focus { outline:2px solid #718a59; outline-offset:1px; }
+.guestbook-submit-row { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.guestbook-submit-row .button { cursor:pointer; }
+.guestbook-submit-row .button:disabled { opacity:.65; cursor:wait; transform:none; }
+.guestbook-form-status { margin:0; color:#65665b; font-size:12px; }
+.guestbook-honeypot { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+.guestbook-messages { margin-top:34px; }
+.guestbook-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:16px; }
+.guestbook-message { background:#fcfbf7; border:1px solid #dedbcf; padding:19px 20px; min-width:0; }
+.guestbook-message p { margin:9px 0 0; color:#55564e; white-space:pre-wrap; overflow-wrap:anywhere; }
+.guestbook-message-byline { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.guestbook-message-name { color:#34432f; font:700 16px var(--serif); }
+.guestbook-message-location, .guestbook-message-date { color:#77786e; font-size:11px; }
+.guestbook-loading, .guestbook-empty { color:#77786e; font-size:13px; }
+.guestbook-list-error { color:#765a43; font-size:13px; }
+@media(max-width:650px) {
+  .guestbook-form { padding:16px; }
+  .guestbook-form-row, .guestbook-list { grid-template-columns:1fr; }
+  .guestbook-submit-row { align-items:flex-start; flex-direction:column; }
+}
