@@ -2,6 +2,10 @@
   const loginSection = document.getElementById("guestbook-admin-login");
   const dashboard = document.getElementById("guestbook-admin-dashboard");
   const loginForm = document.getElementById("guestbook-admin-login-form");
+  const resetRequestForm = document.getElementById("guestbook-admin-reset-request-form");
+  const newPasswordForm = document.getElementById("guestbook-admin-new-password-form");
+  const forgotButton = document.getElementById("guestbook-admin-forgot");
+  const resetCancelButton = document.getElementById("guestbook-admin-reset-cancel");
   const loginStatus = document.getElementById("guestbook-admin-login-status");
   const dashboardStatus = document.getElementById("guestbook-admin-status");
   const list = document.getElementById("guestbook-admin-list");
@@ -20,6 +24,17 @@
 
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   let busy = false;
+  let passwordRecoveryMode = false;
+
+  function showPasswordRecovery() {
+    passwordRecoveryMode = true;
+    loginSection.hidden = false;
+    dashboard.hidden = true;
+    loginForm.hidden = true;
+    resetRequestForm.hidden = true;
+    newPasswordForm.hidden = false;
+    setStatus(loginStatus, "You're verified. Enter and confirm your new password.");
+  }
 
   function setStatus(element, message, isError = false) {
     element.textContent = message;
@@ -226,6 +241,72 @@
     return card;
   }
 
+  forgotButton.addEventListener("click", () => {
+    loginForm.hidden = true;
+    resetRequestForm.hidden = false;
+    resetRequestForm.elements.email.value = loginForm.elements.email.value.trim();
+    setStatus(loginStatus, "Enter the email address for your private editor account.");
+  });
+
+  resetCancelButton.addEventListener("click", () => {
+    resetRequestForm.hidden = true;
+    loginForm.hidden = false;
+    setStatus(loginStatus, "");
+  });
+
+  resetRequestForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = resetRequestForm.querySelector('button[type="submit"]');
+    const email = String(new FormData(resetRequestForm).get("email") || "").trim();
+    button.disabled = true;
+    setStatus(loginStatus, "Sending password-reset email…");
+    try {
+      const redirectTo = window.location.origin + window.location.pathname;
+      const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+      if (error) throw error;
+      setStatus(loginStatus, "If that email belongs to your editor account, Supabase will send a password-reset link. Check your inbox and spam folder.");
+    } catch (error) {
+      console.error("Password reset request error:", error);
+      setStatus(loginStatus, "The reset email could not be sent. " + (error.message || ""), true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  newPasswordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const formData = new FormData(newPasswordForm);
+    const password = String(formData.get("password") || "");
+    const confirmPassword = String(formData.get("confirmPassword") || "");
+    if (password.length < 8) {
+      setStatus(loginStatus, "Please use a password at least 8 characters long.", true);
+      return;
+    }
+    if (password !== confirmPassword) {
+      setStatus(loginStatus, "The two passwords do not match. Please try again.", true);
+      return;
+    }
+    const button = newPasswordForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+    setStatus(loginStatus, "Saving your new password…");
+    try {
+      const { error } = await client.auth.updateUser({ password });
+      if (error) throw error;
+      passwordRecoveryMode = false;
+      newPasswordForm.reset();
+      loginForm.hidden = false;
+      newPasswordForm.hidden = true;
+      setStatus(loginStatus, "Your password has been changed. You can now sign in with your new password.");
+      const { data } = await client.auth.getSession();
+      if (data.session) showSignedIn(data.session);
+    } catch (error) {
+      console.error("Password update error:", error);
+      setStatus(loginStatus, "Your password could not be changed. " + (error.message || ""), true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const submitButton = loginForm.querySelector('button[type="submit"]');
@@ -258,8 +339,12 @@
 
   refreshButton.addEventListener("click", loadEntries);
 
-  client.auth.onAuthStateChange((_event, session) => {
-    showSignedIn(session);
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      showPasswordRecovery();
+      return;
+    }
+    if (!passwordRecoveryMode) showSignedIn(session);
   });
 
   client.auth.getSession().then(({ data, error }) => {
