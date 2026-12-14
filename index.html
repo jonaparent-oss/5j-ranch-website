@@ -105,7 +105,43 @@
         </div>
         <div class="bulletin-stamp" aria-hidden="true">5J<br><span>RANCH</span></div>
       </div>
-      <p class="future-note">Guestbook and email updates are ideas for a later version. For now, we're keeping things simple.</p>
+      <section class="guestbook" aria-labelledby="guestbook-heading">
+        <div class="guestbook-intro">
+          <h3 id="guestbook-heading">Leave a Note in Our Guestbook</h3>
+          <p>We'd love to hear from you. Share a little hello with the 5J Ranch family. Your note will be reviewed before it appears here.</p>
+        </div>
+
+        <form id="guestbook-form" class="guestbook-form">
+          <div class="guestbook-form-row">
+            <label>
+              Your name <span aria-hidden="true">*</span>
+              <input type="text" name="name" maxlength="80" autocomplete="name" required>
+            </label>
+            <label>
+              Town and state <span class="optional-label">(optional)</span>
+              <input type="text" name="location" maxlength="100" placeholder="Town, State" autocomplete="address-level2">
+            </label>
+          </div>
+          <label>
+            Your message <span aria-hidden="true">*</span>
+            <textarea name="message" rows="4" maxlength="2000" required></textarea>
+          </label>
+          <div class="guestbook-honeypot" aria-hidden="true">
+            <label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <div class="guestbook-submit-row">
+            <button class="button button-dark" type="submit">Sign the Guestbook</button>
+            <p id="guestbook-form-status" class="guestbook-form-status" role="status" aria-live="polite">Your note will be sent for review before it is shared.</p>
+          </div>
+        </form>
+
+        <div class="guestbook-messages" aria-live="polite">
+          <h3>Notes from Visitors</h3>
+          <div id="guestbook-list" class="guestbook-list">
+            <p class="guestbook-loading">Loading guestbook notes…</p>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
 
