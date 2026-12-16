@@ -3,8 +3,7 @@
    The Supabase publishable key is safe for browser use because table access
    is restricted by the journal_posts row-level security policies. */
 (function () {
-  const SUPABASE_URL = "https://nqarfgnemcwkoytkrjzk.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_eYWq_839s-i__5n3LEYS6w_TojePLiT";
+  // Connection settings come from config.js (shared with the guestbook).
   const REST_URL = SUPABASE_URL + "/rest/v1/journal_posts";
   const topics = {
     gardens: { title: "The Gardens", intro: "Planting, growing, harvesting, and learning what works in the garden.", category: "The Gardens", page: "journal-gardens.html" },
@@ -12,9 +11,9 @@
     kitchen: { title: "From the Kitchen", intro: "Cooking, preserving food, using the harvest, and family favorites.", category: "From the Kitchen", page: "journal-kitchen.html" },
     project: { title: "Current Project Build", intro: "Follow a project from the first idea through the work-in-progress and finished result.", category: "Current Project Build", page: "journal-project.html" }
   };
+  // Publishable keys are sent in the apikey header only (same as the guestbook).
   const headers = {
-    apikey: SUPABASE_PUBLISHABLE_KEY,
-    Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY
+    apikey: SUPABASE_PUBLISHABLE_KEY
   };
   const escapeHtml = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
   const dateValue = post => post.post_date || post.published_at || post.created_at || "";

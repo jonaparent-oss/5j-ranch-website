@@ -1,42 +1,69 @@
 # 5J Ranch website
 
-A simple, responsive static website for 5J Ranch. It is built with HTML, CSS and JavaScript and is suitable for GitHub Pages.
+*A little land, a lot of projects.*
 
-## Preview locally
-Open `index.html` in a web browser.
+The public family website at **https://5jranch.com**: a homepage, four journal pages, a moderated guestbook, and a link to the Family Recipe Box. It's plain HTML, CSS and JavaScript with no build step.
 
-## Connect the existing Family Recipe Box app
-1. Open `config.js`.
-2. Paste the full URL of your existing recipe app inside the quotes:
-   `const RECIPE_APP_URL = "https://your-app-address";`
-3. Save and publish the changes.
+## How it fits together
 
-The Recipe Box button is intentionally not connected until you provide the real app address. No recipe data or app functionality has been recreated here.
+| Piece | Where it lives | What it does |
+|---|---|---|
+| Public website | This repository, published by **GitHub Pages** from `main` / root | Pages, styling, images |
+| Domain | **Cloudflare** DNS (DNS only) → GitHub Pages | Points 5jranch.com and www at this site |
+| Journal Editor | Separate private repo `5j-ranch-blog-editor`, hosted on **Netlify** at https://5j-ranch-blog-editor.netlify.app | Where journal posts are written and published |
+| Database | **Supabase** project `5J-Ranch-Blog-Editor` | `journal_posts` table, `journal-photos` storage, `guestbook_entries` table, editor login |
+| Family Recipe Box | Separate app on **Netlify**: https://meek-chebakia-6d8737.netlify.app | Linked from the homepage only. Keep it separate. |
 
-## Publish with GitHub Pages
-1. Create a GitHub repository, for example `5j-ranch-website`.
-2. Upload the contents of this folder (including `index.html`, `styles.css`, `script.js`, `config.js`, `README.md`, and `assets/`).
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select the `main` branch and `/ (root)`, then save.
-6. GitHub will provide a `github.io` address after deployment.
+## Writing a journal post
 
-## Connect 5JRanch.com later
-After you purchase the domain, configure the custom domain in GitHub Pages and add the DNS records GitHub specifies at your domain registrar. Enable HTTPS after DNS is verified.
+**Don't edit files in this repository to add posts.** Use the Journal Editor:
 
-## Notes
-- The porch photograph is cropped from the Wix reference screenshot you supplied and can be replaced with a real family/property photograph.
-- The garden/project and family bulletin board sections are intentionally simple placeholders for future updates.
-- Guestbook, email subscriptions and video features are not active in this first version. They can be added later with appropriate storage, moderation and privacy controls.
-- The site uses Google Fonts when an internet connection is available and falls back to system fonts otherwise.
+1. Open https://5j-ranch-blog-editor.netlify.app and sign in.
+2. Create the entry: title, date, category, excerpt, story, and photos with captions and descriptions.
+3. Preview it, then save as **Draft** or **Published**.
+4. Published posts appear on 5jranch.com automatically. Drafts stay hidden.
 
+The category names must match exactly: `The Gardens`, `Around the Property`, `From the Kitchen`, `Current Project Build`.
 
-## Around the Place journal
+## Reviewing guestbook notes
 
-The Around the Place section now links to four subject pages: The Gardens, Around the Property, From the Kitchen, and Current Project Build. Each page automatically shows the newest entry first and keeps earlier entries in a previous-updates list.
+1. Open https://5jranch.com/guestbook-review.html and sign in.
+2. Every new note arrives as **pending** and isn't shown publicly.
+3. Use **Approve & Publish** to show a note on the homepage, or **Delete** to remove it.
 
-### Adding a journal update
+## Files
 
-Open `journal-posts.js` and add a new entry inside the `JOURNAL_POSTS` list. Copy the example format at the top of that file. Use one of these topic values: `gardens`, `property`, `kitchen`, or `project`. Dates should use `YYYY-MM-DD`. Put photos in the `assets` folder and use a path such as `assets/my-garden-photo.jpg`. Give every entry a unique `id`. The page sorts entries by date automatically.
+| File | Purpose |
+|---|---|
+| `index.html` | Homepage: story, Recipe Box link, journal cards, bulletin board, guestbook |
+| `styles.css` | All styling |
+| `script.js` | Homepage menu, Recipe Box link, guestbook form and approved notes |
+| `config.js` | **Shared settings**: Recipe Box address, Supabase address and publishable key. Used by the homepage, journal pages and guestbook review page. |
+| `journal.js` | Reads published posts from Supabase and shows them on the journal pages |
+| `journal-gardens.html`, `journal-property.html`, `journal-kitchen.html`, `journal-project.html` | The four journal category pages |
+| `journal-entry.html` | Page for a single post (`journal-entry.html?id=…`) |
+| `guestbook-review.html`, `guestbook-review.js` | Private guestbook review page (sign-in required) |
+| `assets/` | Logo, header photo and other images. The Cookie Day photos here may be used by that post, so don't rename or delete them. |
+| `CNAME` | Tells GitHub Pages to use 5jranch.com |
+| `.nojekyll` | Tells GitHub Pages to serve the files as-is |
 
-The `body` field supports simple HTML paragraphs, headings, and image tags. Only add content you want visitors to see publicly. Upload the changed `journal-posts.js` and any new photos to the matching locations in the GitHub repository, then commit the changes.
+## Making a change to the website
+
+1. Change the file in this repository on the `main` branch and commit it.
+2. GitHub Pages republishes automatically, usually within a minute or two. Check **Actions** if it doesn't.
+3. Open https://5jranch.com and press **Ctrl+F5** to see the new version.
+
+Database rules, storage and login settings live in Supabase, not here. Changing files in this repository doesn't change them.
+
+## Security rules
+
+- `config.js` holds only the Supabase **publishable** key, which is safe in a browser. Never put a secret or service-role key, password or GitHub token in this repository.
+- Row-level security (RLS) must stay **on**. Visitors can only read published posts and approved notes, and only submit pending notes. Creating, editing and deleting is limited to the owner's account.
+- Public sign-ups are off in Supabase. Keep them off.
+- The Supabase browser library on the guestbook review page is pinned to a specific version (`@supabase/supabase-js@2.120.1`) so a surprise update can't break it. Update it on purpose and test sign-in afterward.
+
+## Keep in mind
+
+- Keep the site modest and family-feeling, not a commercial ranch.
+- Don't change the header photo, the logo or the current header layout without the owner asking.
+- Don't change or redeploy the Recipe Box from here.
